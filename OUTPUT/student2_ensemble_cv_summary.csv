@@ -1,0 +1,3 @@
+Model,Best Hyperparameters,CV Accuracy,CV Accuracy SD,CV Macro F1,CV Macro F1 SD,CV Weighted F1,CV Weighted F1 SD,CV ROC-AUC (OvR),CV ROC-AUC (OvR) SD,Mean Fit Time (s)
+RandomForestClassifier (Bagging),"{'max_depth': None, 'max_features': 0.2, 'min_samples_leaf': 1, 'n_estimators': 300}",0.874,0.0084,0.8329,0.0121,0.869,0.0089,0.9603,0.0035,21.2736
+HistGradientBoostingClassifier (Boosting),"{'learning_rate': 0.05, 'max_iter': 300, 'max_leaf_nodes': 31, 'min_samples_leaf': 40}",0.8791,0.0044,0.8429,0.0055,0.8763,0.004,0.9621,0.0019,18.1173

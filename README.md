@@ -1,43 +1,49 @@
-# DS 4021 — Kepler Objects of Interest (KOI) Classification Project
+# DS 4021: Kepler Objects of Interest (KOI) Classification Project
 
-## Repository Structure
+## Repository Contents
+
+This repository holds the data, preprocessing script, and modeling notebooks for classifying Kepler Objects of Interest (KOIs) into `CONFIRMED`, `CANDIDATE`, and `FALSE POSITIVE` dispositions using transit and stellar measurements from the NASA Exoplanet Archive (`https://exoplanetarchive.ipac.caltech.edu`, exported `2026-11-17`).
+
+## Section 1: Software and Platform
+
+- Operating System: Linux (`x86_64`)
+- Python: `3.14.9`
+- Notebooks: Jupyter (`nbconvert 7.17.1`, `ipykernel 7.3.0`)
+- Core Packages: `numpy 2.5.3`, `pandas 3.0.5`, `scikit-learn 1.9.1`, `matplotlib 3.11.2`, `seaborn 0.13.2`, `torch 2.14.0+cu130`
+
+## Section 2: Map of Documentation
 
 ```text
 ├── Data/
-│   ├── README.md            # Guidelines keeping the 20% reporting set untouched
-│   └── reporting_set.csv    # Untouched 20% stratified reporting split (1,320 rows)
-├── data_working/            # Ignored by Git; stores local 80% working split (5,278 rows)
-├── docs/                    # Project documentation and final report
+│   ├── README.md                        # Guidelines keeping the 20% reporting set untouched
+│   ├── reporting_set.csv                # Untouched 20% stratified reporting split (1,320 rows)
+│   └── working_set.csv                  # 80% stratified training/working split (5,278 rows)
+├── NOTEBOOKS/
+│   └── student2_ensemble_models.ipynb   # Student 2 (Person B): Random Forest & HistGradientBoosting
+├── OUTPUT/
+│   ├── .gitkeep
+│   └── student2_ensemble_cv_summary.csv # Cross-validated model comparison metrics (Student 2)
+├── docs/
+│   └── .gitkeep                         # Project documentation
 ├── src/
-│   └── prepare_data.py      # Reproducible cleaning, summary stats, and 80/20 split script
-├── koi.csv                  # Raw NASA Exoplanet Archive KOI cumulative table
-└── .gitignore
+│   └── prepare_data.py                  # Reproducible cleaning, summary stats, and 80/20 split script
+├── koi.csv                              # Raw NASA Exoplanet Archive KOI cumulative table
+├── .gitignore
+└── README.md
 ```
 
-## Dataset Source
+## Section 3: Group Member Responsibilities
 
-- **Source:** NASA Exoplanet Archive — Kepler Objects of Interest (KOI) Cumulative Table (`https://exoplanetarchive.ipac.caltech.edu`, exported `2026-11-17`).
-- **Target Variable:** `koi_disposition` (`FALSE POSITIVE`, `CONFIRMED`, `CANDIDATE`).
+| Role | Group Member | Assigned Modeling Task | Notebook |
+| --- | --- | --- | --- |
+| Student 1 (Person A) | David Kim | Penalized Logistic Regression (Ridge/Lasso/ElasticNet) & Support Vector Machine | *(pending)* |
+| Student 2 (Person B) | Sae-Jin Moon | Two Ensemble Methods: Bagging (`RandomForestClassifier`) & Boosting (`HistGradientBoostingClassifier`) | [`NOTEBOOKS/student2_ensemble_models.ipynb`](NOTEBOOKS/student2_ensemble_models.ipynb) |
+| Student 3 (Person C) | Paco Herrera | Neural Network implemented and trained in PyTorch | *(pending)* |
 
 ## Reproducing the Data Split
-
-Run `src/prepare_data.py` with an environment containing `pandas` and `scikit-learn`:
 
 ```bash
 python src/prepare_data.py
 ```
 
-The script:
-1. Loads `koi.csv` (`comment="#"`).
-2. Drops non-predictive ID and text metadata columns (`rowid`, `kepid`, and all non-numeric metadata columns except `koi_disposition`), Robovetter vetting-output leakage columns (`koi_score`, `koi_fpflag_nt`, `koi_fpflag_ss`, `koi_fpflag_co`, `koi_fpflag_ec`), empty (100% missing) columns, and zero-variance columns.
-3. Drops rows containing missing values, producing a completely dense dataset of **N = 6,598** observations and **P = 95** numeric predictor features.
-4. Performs a stratified 80/20 split (`test_size=0.20`, `random_state=42`, stratified on `koi_disposition`), saving `Data/reporting_set.csv` (1,320 rows) and `data_working/working_set.csv` (5,278 rows).
-5. Prints full-dataset summary statistics (sample size, feature count, target class counts/percentages, and mean, SD, median, and IQR for representative features).
-
-## Dataset Summary (Full Dense Dataset, N = 6,598, P = 95)
-
-| `koi_disposition` | Count | Percentage |
-| --- | ---: | ---: |
-| `FALSE POSITIVE` | 2,879 | 43.63% |
-| `CONFIRMED` | 2,479 | 37.57% |
-| `CANDIDATE` | 1,240 | 18.79% |
+The script drops ID and text metadata (`rowid`, `kepid`, string columns), 5 Robovetter leakage columns (`koi_score`, `koi_fpflag_*`), 19 empty columns, 3 zero-variance columns, and any rows with missing values. That leaves `N = 6,598` complete rows and `P = 95` numeric features, which it splits 80/20 with stratification (`random_state=42`).
