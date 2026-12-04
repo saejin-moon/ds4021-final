@@ -1,0 +1,2 @@
+Model,Best Hyperparameters,CV Accuracy,CV Accuracy SD,CV Macro F1,CV Macro F1 SD,CV Weighted F1,CV Weighted F1 SD,CV ROC-AUC (OvR),CV ROC-AUC (OvR) SD,Mean Fit Time (s)
+"Neural Network (PyTorch MLP, 5-seed ensemble + full refit)","{'hidden': (128, 64), 'dropout': 0.3, 'lr': 0.001, 'weight_decay': 0.001, 'class_weight': True, 'preprocessing': 'signed_log+standard', 'variant': '5-seed ensemble + full refit'}",0.8621,0.0082,0.834,0.0093,0.866,0.0072,0.9596,0.0023,32.3591

@@ -19,10 +19,14 @@ This repository holds the data, preprocessing script, and modeling notebooks for
 │   ├── reporting_set.csv                # Untouched 20% stratified reporting split (1,320 rows)
 │   └── working_set.csv                  # 80% stratified training/working split (5,278 rows)
 ├── NOTEBOOKS/
-│   └── student2_ensemble_models.ipynb   # Student 2 (Person B): Random Forest & HistGradientBoosting
+│   ├── student2_ensemble_models.ipynb   # Student 2 (Person B): Random Forest & HistGradientBoosting
+│   └── student3_neural_network.ipynb    # Student 3 (Person C): PyTorch neural network (MLP)
 ├── OUTPUT/
 │   ├── .gitkeep
-│   └── student2_ensemble_cv_summary.csv # Cross-validated model comparison metrics (Student 2)
+│   ├── student2_ensemble_cv_summary.csv # Cross-validated model comparison metrics (Student 2)
+│   ├── student3_nn_cv_summary.csv       # Best neural network CV metrics, same format as Student 2 (Student 3)
+│   ├── student3_nn_search_results.csv   # All neural network hyperparameter configurations tried (Student 3)
+│   └── student3_nn_permutation_importance.csv # Neural network permutation importances (Student 3)
 ├── docs/
 │   └── .gitkeep                         # Project documentation
 ├── src/
@@ -36,9 +40,9 @@ This repository holds the data, preprocessing script, and modeling notebooks for
 
 | Role | Group Member | Assigned Modeling Task | Notebook |
 | --- | --- | --- | --- |
-| Student 1 (Person A) | David Kim | Penalized Logistic Regression (Ridge/Lasso/ElasticNet) & Support Vector Machine | *(pending)* |
+| Student 1 (Person A) | Paco Herrera | Penalized Logistic Regression (Ridge/Lasso/ElasticNet) & Support Vector Machine | *(pending)* |
 | Student 2 (Person B) | Sae-Jin Moon | Two Ensemble Methods: Bagging (`RandomForestClassifier`) & Boosting (`HistGradientBoostingClassifier`) | [`NOTEBOOKS/student2_ensemble_models.ipynb`](NOTEBOOKS/student2_ensemble_models.ipynb) |
-| Student 3 (Person C) | Paco Herrera | Neural Network implemented and trained in PyTorch | *(pending)* |
+| Student 3 (Person C) | David Kim | Neural Network implemented and trained in PyTorch | [`NOTEBOOKS/student3_neural_network.ipynb`](NOTEBOOKS/student3_neural_network.ipynb) |
 
 ## Reproducing the Data Split
 
